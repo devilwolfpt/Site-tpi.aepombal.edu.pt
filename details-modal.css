@@ -1,0 +1,300 @@
+/* Microsoft Store Style Details Modal */
+.store-details {
+    max-width: 1100px;
+    max-height: 90vh;
+    background: var(--bg-primary);
+    border-radius: 0;
+    overflow-y: auto;
+}
+
+.store-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.2s;
+}
+
+.store-close-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.store-details-body {
+    padding: 0;
+}
+
+/* Hero Section - Horizontal Layout */
+.store-hero {
+    display: grid;
+    grid-template-columns: 500px 1fr;
+    gap: 3rem;
+    padding: 3rem;
+    background: var(--gradient-card);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.store-hero-left {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.store-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.store-hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.store-game-title {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+}
+
+/* Rating */
+.store-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.store-stars {
+    font-size: 1rem;
+    color: #FFD700;
+    letter-spacing: 2px;
+}
+
+.store-stars .star.filled {
+    color: #FFD700;
+}
+
+.store-stars .star.empty {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.store-rating span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Description */
+.store-desc {
+    color: rgba(173, 173, 184, 0.95);
+    line-height: 1.65;
+    font-size: 0.95rem;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Actions */
+.store-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.store-btn {
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.store-btn-primary {
+    background: var(--xbox-green);
+    color: white;
+}
+
+.store-btn-primary:hover {
+    background: var(--xbox-green-light);
+    transform: translateY(-1px);
+}
+
+.store-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.store-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Meta Info */
+.store-meta {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.store-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.store-meta-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.store-meta-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Sections */
+.store-section {
+    padding: 2.5rem 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.store-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem 0;
+}
+
+/* Screenshots Carousel */
+.store-screenshots {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 1rem;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.store-screenshots::-webkit-scrollbar {
+    height: 8px;
+}
+
+.store-screenshots::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.store-screenshots::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.store-screenshots::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.store-screenshot {
+    flex-shrink: 0;
+    width: 400px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.store-screenshot:hover {
+    transform: scale(1.02);
+}
+
+/* Additional Info Grid */
+.store-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.store-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.store-info-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.store-info-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .store-hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .store-hero-left {
+        width: 100%;
+    }
+    
+    .store-screenshot {
+        width: 300px;
+        height: 169px;
+    }
+}
+
+@media (max-width: 768px) {
+    .store-hero,
+    .store-section {
+        padding: 2rem 1.5rem;
+    }
+    
+    .store-game-title {
+        font-size: 2rem;
+    }
+    
+    .store-actions {
+        flex-direction: column;
+    }
+    
+    .store-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .store-meta {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .store-screenshot {
+        width: 280px;
+        height: 158px;
+    }
+}

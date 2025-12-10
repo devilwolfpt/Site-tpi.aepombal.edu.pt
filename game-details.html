@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Detalhes do Jogo - Xbox Gaming Hub</title>
+    <meta name="description" content="Detalhes completos do jogo">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details-modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+        }
+        
+        .details-page {
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+        
+        .back-navigation {
+            padding: 1.2rem 3rem;
+            background: rgba(14, 14, 16, 0.95);
+            backdrop-filter: blur(40px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--text-primary);
+        }
+        
+        .breadcrumb-separator {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .breadcrumb-current {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+        
+        .details-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .store-hero {
+            padding: 3rem 3rem 2rem;
+            grid-template-columns: 550px 1fr;
+        }
+        
+        /* Features Grid */
+        .features-section {
+            padding: 2rem 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--xbox-green-light);
+        }
+        
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .feature-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0 0 0.3rem 0;
+            color: var(--text-primary);
+        }
+        
+        .feature-content p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+        
+        /* System Requirements */
+        .requirements-section {
+            padding: 2rem 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .requirement-column h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0 0 1rem 0;
+            color: var(--xbox-green-light);
+        }
+        
+        .requirement-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .requirement-label {
+            color: var(--text-muted);
+        }
+        
+        .requirement-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        .details-footer {
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .details-footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+       @media (max-width: 1024px) {
+            .store-hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .back-navigation {
+                padding: 1rem 1.5rem;
+            }
+            
+            .store-hero,
+            .store-section,
+            .features-section,
+            .requirements-section,
+            .details-footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="details-page">
+        <!-- Back Navigation -->
+        <nav class="back-navigation">
+            <div class="nav-container">
+                <div class="breadcrumb">
+                    <a href="index.html">Início</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <a href="index.html#games">Jogos</a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current" id="breadcrumbTitle">Jogo</span>
+                </div>
+                <a href="index.html" class="back-btn">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/>
+                    </svg>
+                    Voltar
+                </a>
+            </div>
+        </nav>
+
+        <!-- Game Details Content -->
+        <div class="details-container">
+            <!-- Hero Section -->
+            <div class="store-hero">
+                <div class="store-hero-left">
+                    <img id="storeHeroImage" src="" alt="Game" class="store-hero-img">
+                </div>
+                <div class="store-hero-right">
+                    <h1 id="storeTitle" class="store-game-title">Game Title</h1>
+                    
+                    <div class="store-rating">
+                        <div class="store-stars" id="storeStars">★★★★★</div>
+                        <span id="storeRatingText">4.5</span>
+                        <span style="color: var(--text-muted); margin-left: 0.5rem;" id="reviewCount">(0 avaliações)</span>
+                    </div>
+                    
+                    <p id="storeDescription" class="store-desc">Game description here...</p>
+                    
+                    <div class="store-actions">
+                        <button class="store-btn store-btn-primary" id="storePlayBtn" onclick="playGame()">
+                            <span>▶</span> Jogar Agora
+                        </button>
+                        <button class="store-btn store-btn-secondary" id="storeDownloadBtn" onclick="downloadGame()">
+                            <span>⬇️</span> Obter
+                        </button>
+                    </div>
+                    
+                    <div class="store-meta">
+                        <div class="store-meta-item">
+                            <span class="store-meta-label">Downloads</span>
+                            <span id="storeDownloads" class="store-meta-value">0</span>
+                        </div>
+                        <div class="store-meta-item">
+                            <span class="store-meta-label">Tamanho</span>
+                            <span id="storeSize" class="store-meta-value">0 MB</span>
+                        </div>
+                        <div class="store-meta-item">
+                            <span class="store-meta-label">Classificação</span>
+                            <span class="store-meta-value">12+</span>
+                        </div>
+                        <div class="store-meta-item">
+                            <span class="store-meta-label">Género</span>
+                            <span id="storeGenre" class="store-meta-value">Ação</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2 class="store-section-title">Características</h2>
+                <div class="features-grid" id="featuresGrid">
+                    <!-- Features will be inserted here -->
+                </div>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="store-section">
+                <h2 class="store-section-title">Vídeo de gameplay</h2>
+                <div class="video-container">
+                    <iframe id="gameVideo" 
+                            width="100%" 
+                            height="500" 
+                            src="" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Screenshots Section -->
+            <div class="store-section">
+                <h2 class="store-section-title">Capturas de ecrã</h2>
+                <div class="store-screenshots" id="storeScreenshots">
+                    <!-- Screenshots carousel -->
+                </div>
+            </div>
+            
+            <!-- System Requirements -->
+            <div class="requirements-section">
+                <h2 class="store-section-title">Requisitos do sistema</h2>
+                <div class="requirements-grid">
+                    <div class="requirement-column">
+                        <h4>Mínimos</h4>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Sistema Operativo:</span>
+                            <span class="requirement-value">Windows 10</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Processador:</span>
+                            <span class="requirement-value">Intel Core i3</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Memória:</span>
+                            <span class="requirement-value">4 GB RAM</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Placa Gráfica:</span>
+                            <span class="requirement-value">Intel HD 4000</span>
+                        </div>
+                    </div>
+                    <div class="requirement-column">
+                        <h4>Recomendados</h4>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Sistema Operativo:</span>
+                            <span class="requirement-value">Windows 11</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Processador:</span>
+                            <span class="requirement-value">Intel Core i5</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Memória:</span>
+                            <span class="requirement-value">8 GB RAM</span>
+                        </div>
+                        <div class="requirement-item">
+                            <span class="requirement-label">Placa Gráfica:</span>
+                            <span class="requirement-value">NVIDIA GTX 1050</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Info -->
+            <div class="store-section">
+                <h2 class="store-section-title">Informação adicional</h2>
+                <div class="store-info-grid">
+                    <div class="store-info-item">
+                        <span class="store-info-label">Programador</span>
+                        <span class="store-info-value">Gaming Studio</span>
+                    </div>
+                    <div class="store-info-item">
+                        <span class="store-info-label">Editor</span>
+                        <span class="store-info-value">Xbox Game Studios</span>
+                    </div>
+                    <div class="store-info-item">
+                        <span class="store-info-label">Data de lançamento</span>
+                        <span id="storeReleaseDate" class="store-info-value">2024</span>
+                    </div>
+                    <div class="store-info-item">
+                        <span class="store-info-label">Versão atual</span>
+                        <span id="storeVersion" class="store-info-value">v1.0</span>
+                    </div>
+                    <div class="store-info-item">
+                        <span class="store-info-label">Idiomas suportados</span>
+                        <span class="store-info-value">Português, English</span>
+                    </div>
+                    <div class="store-info-item">
+                        <span class="store-info-label">Plataformas</span>
+                        <span class="store-info-value">Windows, Web</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="details-footer">
+            <p>© 2024 Xbox Gaming Hub. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="game-details.js"></script>
+    <script>
+        // Get game ID from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const gameId = urlParams.get('game');
+        
+        let currentGameData = null;
+        
+        // Game features database
+        const GAME_FEATURES = {
+            'space-shooter': [
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>', title: 'Modo Single Player', desc: 'Campanha completa para um jogador' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M7 6V3C7 2.45 7.45 2 8 2H16C16.55 2 17 2.45 17 3V6H20C21.1 6 22 6.9 22 8V19C22 20.1 21.1 21 20 21H4C2.9 21 2 20.1 2 19V8C2 6.9 2.9 6 4 6H7ZM9 4V6H15V4H9Z"/></svg>', title: 'Ação Rápida', desc: 'Gameplay dinâmico e intenso' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z"/></svg>', title: 'Múltiplas Armas', desc: 'Sistema de armas desbloqueáveis' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M9 11.75C9 12.72 9.78 13.5 10.75 13.5H13.25C14.22 13.5 15 12.72 15 11.75V11C15 10.03 14.22 9.25 13.25 9.25H10.75C9.78 9.25 9 10.03 9 11V11.75ZM18 4V20C18 21.1 17.1 22 16 22H8C6.9 22 6 21.1 6 20V4C6 2.9 6.9 2 8 2H16C17.1 2 18 2.9 18 4Z"/></svg>', title: 'Achievements', desc: 'Conquistas e troféus' }
+            ],
+            'racing': [
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M6 19H3V5H6V19ZM21 5H18V19H21V5ZM12 19C13.1 19 14 18.1 14 17V7C14 5.9 13.1 5 12 5C10.9 5 10 5.9 10 7V17C10 18.1 10.9 19 12 19Z"/></svg>', title: 'Modo Carreira', desc: 'Progressão profunda e recompensas' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M16 11C17.66 11 18.99 9.66 18.99 8C18.99 6.34 17.66 5 16 5C14.34 5 13 6.34 13 8C13 9.66 14.34 11 16 11ZM8 11C9.66 11 10.99 9.66 10.99 8C10.99 6.34 9.66 5 8 5C6.34 5 5 6.34 5 8C5 9.66 6.34 11 8 11ZM8 13C5.67 13 1 14.17 1 16.5V19H15V16.5C15 14.17 10.33 13 8 13ZM16 13C15.71 13 15.38 13.02 15.03 13.05C16.19 13.89 17 15.02 17 16.5V19H23V16.5C23 14.17 18.33 13 16 13Z"/></svg>', title: 'Multiplayer Online', desc: 'Corridas online até 12 jogadores' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5H15V3H9V5H6.5C5.84 5 5.28 5.42 5.08 6.01L3 12V20C3 20.55 3.45 21 4 21H5C5.55 21 6 20.55 6 20V19H18V20C18 20.55 18.45 21 19 21H20C20.55 21 21 20.55 21 20V12L18.92 6.01ZM6.5 16C5.67 16 5 15.33 5 14.5C5 13.67 5.67 13 6.5 13C7.33 13 8 13.67 8 14.5C8 15.33 7.33 16 6.5 16ZM17.5 16C16.67 16 16 15.33 16 14.5C16 13.67 16.67 13 17.5 13C18.33 13 19 13.67 19 14.5C19 15.33 18.33 16 17.5 16ZM5 11L6.5 6.5H17.5L19 11H5Z"/></svg>', title: '50+ Veículos', desc: 'Grande variedade de carros' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M20.5 3L20.34 3.03L15 5.1L9 3L3.36 4.9C3.15 4.97 3 5.15 3 5.38V20.5C3 20.78 3.22 21 3.5 21L3.66 20.97L9 18.9L15 21L20.64 19.1C20.85 19.03 21 18.85 21 18.62V3.5C21 3.22 20.78 3 20.5 3ZM15 19L9 16.89V5L15 7.11V19Z"/></svg>', title: '20+ Pistas', desc: 'Circuitos em todo o mundo' }
+            ],
+            'adventure': [
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M6.92 5H5L14 22L15.92 18.15L16.97 13H11.03L6.92 5ZM13 10H17L19 14H15.58L13 10Z"/></svg>', title: 'Combate Tático', desc: 'Sistema de combate profundo' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"/></svg>', title: 'Mundo Aberto', desc: 'Exploração livre e vasta' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M21 5C19.89 4.65 18.67 4.5 17.5 4.5C15.55 4.5 13.45 4.9 12 6C10.55 4.9 8.45 4.5 6.5 4.5C4.55 4.5 2.45 4.9 1 6V20.65C1 20.9 1.25 21.15 1.5 21.15C1.6 21.15 1.65 21.1 1.75 21.1C3.1 20.45 5.05 20 6.5 20C8.45 20 10.55 20.4 12 21.5C13.35 20.65 15.8 20 17.5 20C19.15 20 20.85 20.3 22.25 21.05C22.35 21.1 22.4 21.1 22.5 21.1C22.75 21.1 23 20.85 23 20.6V6C22.4 5.55 21.75 5.25 21 5ZM21 18.5C19.9 18.15 18.7 18 17.5 18C15.8 18 13.35 18.65 12 19.5V8C13.35 7.15 15.8 6.5 17.5 6.5C18.7 6.5 19.9 6.65 21 7V18.5Z"/></svg>', title: 'História Rica', desc: 'Narrativa envolvente e épica' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z"/></svg>', title: 'Customização', desc: 'Personalize seu personagem' }
+            ],
+            'puzzle': [
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM11 17L6 12L7.41 10.59L11 14.17L16.59 8.58L18 10L11 17Z"/></svg>', title: '200+ Níveis', desc: 'Conteúdo extenso e variado' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M13 3C9.23 3 6.19 5.95 6 9.66L4.8 12.4C4.6 12.8 4.5 13.2 4.5 13.7V15C4.5 16.1 5.4 17 6.5 17V20C6.5 20.6 7 21 7.5 21H8.5C9 21 9.5 20.6 9.5 20V17H14.5V20C14.5 20.6 15 21 15.5 21H16.5C17 21 17.5 20.6 17.5 20V17C18.6 17 19.5 16.1 19.5 15V13.6C19.5 13.2 19.4 12.7 19.2 12.3L18 9.66C17.81 5.95 14.77 3 13 3ZM9.5 10C9.5 9.45 9.95 9 10.5 9C11.05 9 11.5 9.45 11.5 10C11.5 10.55 11.05 11 10.5 11C9.95 11 9.5 10.55 9.5 10ZM15.5 10C15.5 10.55 15.05 11 14.5 11C13.95 11 13.5 10.55 13.5 10C13.5 9.45 13.95 9 14.5 9C15.05 9 15.5 9.45 15.5 10Z"/></svg>', title: 'Treino Cognitivo', desc: 'Melhore suas habilidades' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M2.53 19.65L3.87 20.21V11.18L1.44 10.04C1.03 9.85 0.5 10.1 0.5 10.58V19.23C0.5 19.55 0.67 19.85 0.95 19.97L2.53 19.65ZM21.07 10.04L20.5 10.28V19.28L21.07 19.5C21.58 19.69 22.13 19.22 22.13 18.69V10.58C22.13 10.1 21.6 9.85 21.19 10.04H21.07ZM19.5 5.5C19.5 3.57 17.93 2 16 2C14.07 2 12.5 3.57 12.5 5.5V10.28L18.5 12.28V5.5H19.5ZM11.5 10.28V5.5C11.5 3.57 9.93 2 8 2C6.07 2 4.5 3.57 4.5 5.5V12.28L11.5 10.28Z"/></svg>', title: 'Design Minimalista', desc: 'Interface limpa e elegante' },
+                { icon: '<svg width="24" height="24" fill="currentColor"><path d="M16 6L18.29 8.29L13.41 13.17L9.41 9.17L2 16.59L3.41 18L9.41 12L13.41 16L19.71 9.71L22 12V6H16Z"/></svg>', title: 'Dificuldade Progressiva', desc: 'Desafio equilibrado' }
+            ]
+        };
+        
+        if (gameId && GAMES_DATABASE[gameId]) {
+            const game = GAMES_DATABASE[gameId];
+            currentGameData = game;
+            
+            // Set page title and breadcrumb
+            document.getElementById('pageTitle').textContent = `${game.title} - Xbox Gaming Hub`;
+            document.getElementById('breadcrumbTitle').textContent = game.title;
+            
+            // Set basic info
+            document.getElementById('storeTitle').textContent = game.title;
+            document.getElementById('storeHeroImage').src = game.logo;
+            document.getElementById('storeDescription').textContent = game.description;
+            
+            // Set rating
+            const stars = generateStars(game.rating);
+            document.getElementById('storeStars').innerHTML = stars;
+            document.getElementById('storeRatingText').textContent = game.rating;
+            document.getElementById('reviewCount').textContent = `(${game.reviews.toLocaleString()} avaliações)`;
+            
+            // Set genre based on game type
+            const genres = {
+                'space-shooter': 'Plataformas, Arcade',
+                'racing': 'Corrida, Arcade',
+                'adventure': 'Terror, Puzzle',
+                'puzzle': 'Ação, Shooter'
+            };
+            document.getElementById('storeGenre').textContent = genres[gameId] || 'Ação';
+            
+            // Set meta info
+            document.getElementById('storeDownloads').textContent = game.downloads;
+            document.getElementById('storeSize').textContent = game.size;
+            document.getElementById('storeReleaseDate').textContent = game.releaseDate;
+            document.getElementById('storeVersion').textContent = game.versions[game.versions.length - 1].number;
+            
+            // Set video
+            if (game.videoUrl) {
+                document.getElementById('gameVideo').src = game.videoUrl;
+            }
+            
+            // Set features
+            const featuresContainer = document.getElementById('featuresGrid');
+            const features = GAME_FEATURES[gameId] || [];
+            features.forEach(feature => {
+                const div = document.createElement('div');
+                div.className = 'feature-item';
+                div.innerHTML = `
+                    <div class="feature-icon">${feature.icon}</div>
+                    <div class="feature-content">
+                        <h4>${feature.title}</h4>
+                        <p>${feature.desc}</p>
+                    </div>
+                `;
+                featuresContainer.appendChild(div);
+            });
+            
+            // Set screenshots carousel
+            const screenshotsContainer = document.getElementById('storeScreenshots');
+            screenshotsContainer.innerHTML = '';
+            game.screenshots.forEach(screenshot => {
+                const img = document.createElement('img');
+                img.src = screenshot;
+                img.className = 'store-screenshot';
+                img.alt = 'Screenshot';
+                screenshotsContainer.appendChild(img);
+            });
+            
+            // Configure buttons
+            const playBtn = document.getElementById('storePlayBtn');
+            if (game.playable) {
+                playBtn.style.display = 'flex';
+            } else {
+                playBtn.style.display = 'none';
+            }
+        } else {
+            // Redirect back if no game found
+            window.location.href = 'index.html';
+        }
+        
+        // Play game function
+        function playGame() {
+            if (currentGameData?.playable && currentGameData?.gameUrl) {
+                window.open(currentGameData.gameUrl, '_blank');
+            }
+        }
+        
+        // Download game function
+        function downloadGame() {
+            if (currentGameData?.downloadUrl) {
+                window.open(currentGameData.downloadUrl, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>

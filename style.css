@@ -1,0 +1,671 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Xbox Green Theme */
+    --xbox-green: #107C10;
+    --xbox-green-dark: #0E6B0E;
+    --xbox-green-light: #52B043;
+    
+    /* Dark Theme Colors */
+    --bg-primary: #0E0E10;
+    --bg-secondary: #1A1A1D;
+    --bg-tertiary: #26262C;
+    --bg-card: #1E1E23;
+    
+    /* Text Colors */
+    --text-primary: #FFFFFF;
+    --text-secondary: #ADADB8;
+    --text-muted: #868693;
+    
+    /* Accent Colors */
+    --accent-blue: #0078D4;
+    --accent-purple: #8E44AD;
+    --accent-orange: #FF6B35;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(16, 124, 16, 0.3);
+    
+    /* Gradients */
+    --gradient-green: linear-gradient(135deg, var(--xbox-green) 0%, var(--xbox-green-light) 100%);
+    --gradient-card: linear-gradient(135deg, #1E1E23 0%, #26262C 100%);
+    --gradient-overlay: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Header - Microsoft Fluent Design */
+.header {
+    background: rgba(14, 14, 16, 0.8);
+    backdrop-filter: blur(40px) saturate(150%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1.2rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+.logo svg {
+    filter: drop-shadow(0 0 12px rgba(16, 124, 16, 0.6));
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logo:hover svg {
+    transform: scale(1.08);
+}
+
+.nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    font-size: 0.95rem;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 1.2rem;
+    right: 1.2rem;
+    height: 2px;
+    background: var(--xbox-green);
+    transform: scaleX(0);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.active::before {
+    transform: scaleX(1);
+}
+
+/* Hero Section - Microsoft Store Style */
+.hero {
+    background: linear-gradient(135deg, #0E0E10 0%, #1A1A1D 50%, #0E6B0E 100%);
+    padding: 6rem 0;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M0 0L100 100M100 0L0 100" stroke="rgba(255,255,255,0.02)" stroke-width="1"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 1.2rem;
+    animation: fadeInUp 0.8s ease;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    color: rgba(255, 255, 255, 0.75);
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+    position: relative;
+    z-index: 1;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Games Section - Store Style */
+.games-section {
+    padding: 3rem 0 5rem;
+    min-height: 100vh;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: var(--text-primary);
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 2.5rem;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Game Card - Microsoft Store + Xbox Style */
+.game-card {
+    background: rgba(30, 30, 35, 0.6);
+    backdrop-filter: blur(30px);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(16, 124, 16, 0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.game-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(82, 176, 67, 0.3);
+    border-color: rgba(82, 176, 67, 0.4);
+}
+
+.game-card:hover::before {
+    opacity: 1;
+}
+
+.game-card.playable:hover {
+    box-shadow: 0 12px 28px rgba(16, 124, 16, 0.25), 0 0 0 1px var(--xbox-green);
+}
+
+.game-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--xbox-green);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.game-badge.coming-soon {
+    background: rgba(134, 134, 147, 0.9);
+}
+
+.game-image {
+    height: 280px;
+    background: linear-gradient(135deg, #1A1A1D 0%, #0E0E10 100%);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.game-image::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+    z-index: 1;
+}
+
+.game-logo-overlay {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-logo {
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(82, 176, 67, 0.3));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.game-card:hover .card-logo {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 30px rgba(82, 176, 67, 0.5));
+}
+
+.game-icon {
+    font-size: 5rem;
+    animation: subtleFloat 4s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes subtleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.space-icon {
+    filter: drop-shadow(0 0 20px rgba(82, 176, 67, 0.5));
+}
+
+.racing-icon {
+    filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.5));
+}
+
+.adventure-icon {
+    filter: drop-shadow(0 0 20px rgba(142, 68, 173, 0.5));
+}
+
+.puzzle-icon {
+    filter: drop-shadow(0 0 20px rgba(0, 120, 212, 0.5));
+}
+
+/* Legacy logo styling for cards without background */
+.game-logo {
+    max-width: 70%;
+    max-height: 70%;
+    object-fit: contain;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px rgba(82, 176, 67, 0.3));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.game-card:hover .game-logo {
+    transform: translateY(-10px) scale(1.05);
+    filter: drop-shadow(0 0 30px rgba(82, 176, 67, 0.6));
+}
+
+.game-content {
+    padding: 1.8rem;
+    position: relative;
+    z-index: 1;
+}
+
+.game-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+}
+
+.game-description {
+    color: rgba(173, 173, 184, 0.9);
+    margin-bottom: 1.3rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.game-versions {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.version-tag {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+}
+
+.version-tag.active {
+    background: var(--xbox-green);
+    color: white;
+    border-color: var(--xbox-green);
+    box-shadow: 0 2px 8px rgba(16, 124, 16, 0.25);
+}
+
+.version-tag:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-play {
+    width: 100%;
+    padding: 0.85rem;
+    background: var(--xbox-green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.3px;
+}
+
+.btn-play:hover {
+    background: var(--xbox-green-light);
+    box-shadow: 0 4px 12px rgba(16, 124, 16, 0.3);
+    transform: translateY(-1px);
+}
+
+.btn-play:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-play.disabled {
+    background: rgba(58, 58, 66, 0.8);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-play.disabled:hover {
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background: rgba(58, 58, 66, 0.8);
+}
+
+/* Button Group - Microsoft Store Style */
+.btn-group {
+    display: flex;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.btn-group .btn-play {
+    flex: 1;
+    font-size: 0.9rem;
+    padding: 0.8rem;
+}
+
+.btn-play.btn-primary {
+    background: var(--xbox-green);
+}
+
+.btn-play.btn-primary:hover {
+    background: var(--xbox-green-light);
+}
+
+.btn-play.btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-play.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 1.5rem 2rem;
+    background: var(--gradient-card);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.game-container {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.iframe-wrapper {
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+#gameFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#gameCanvas {
+    background: #000;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    max-width: 100%;
+    height: auto;
+}
+
+.game-ui {
+    display: flex;
+    gap: 2rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.score,
+.lives {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score span,
+.lives span {
+    color: var(--xbox-green-light);
+}
+
+.game-controls {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nav {
+        gap: 1rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+    
+    .game-container {
+        padding: 1rem;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-group .btn-play {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+}

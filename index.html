@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xbox Gaming Hub - Versões de Jogos</title>
+    <meta name="description" content="Explore diferentes versões de jogos clássicos e jogue online">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="details-modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" fill="#107C10" stroke="#0E6B0E" stroke-width="2"/>
+                    <path d="M20 8C19 8 14 12 14 18C14 18 14 12 20 12C26 12 26 18 26 18C26 12 21 8 20 8Z" fill="white"/>
+                    <path d="M14 18C14 18 10 22 10 28C10 28 12 24 16 24C20 24 20 28 20 28C20 22 14 18 14 18Z" fill="white"/>
+                    <path d="M26 18C26 18 30 22 30 28C30 28 28 24 24 24C20 24 20 28 20 28C20 22 26 18 26 18Z" fill="white"/>
+                </svg>
+                <span>Xbox Gaming Hub</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Início</a>
+                <a href="#games" class="nav-link">Jogos</a>
+                <a href="#versions" class="nav-link">Versões</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Biblioteca de Jogos Premium</h1>
+            <p class="hero-subtitle">Explore, jogue e faça download de jogos de alta qualidade</p>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2 class="section-title">Jogos Disponíveis</h2>
+            
+            <div class="games-grid">
+                <!-- Game 1: Space Shooter (Playable) -->
+                <div class="game-card playable" data-game="space-shooter">
+                    <div class="game-badge">Jogar Online</div>
+                    <div class="game-image" style="background-image: url('assets/Captura de ecrã 2025-11-30 175247.png');">
+                        <div class="game-logo-overlay">
+                            <img src="assets/pngegg.png" alt="Space Shooter Logo" class="card-logo">
+                        </div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Hard Jump</h3>
+                        <p class="game-description">É um jogo classico e divertido</p>
+                        <div class="game-versions">
+                            <span class="version-tag active">v1.0</span>
+                            <span class="version-tag">v2.0</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-play btn-primary" onclick="openGame()">
+                                <span>▶</span> Jogar Online
+                            </button>
+                            <button class="btn-play btn-secondary" onclick="downloadGame('space-shooter')">
+                                <span>⬇️</span> Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game 2: Racing (Not Playable) -->
+                <div class="game-card" data-game="racing">
+                    <div class="game-badge coming-soon">Em Breve</div>
+                    <div class="game-image">
+                        <img src="assets/Captura de ecrã 2025-12-03 082651.png" alt="Turbo Racing" class="game-logo">
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Road Paradise</h3>
+                        <p class="game-description">Road Paradise é um jogo de corrida infinita onde conduzes a alta velocidade por estradas cheias de obstáculos. 
+Desvia de barreiras, cones e perigos inesperados enquanto tentas alcançar a maior pontuação possível. 
+Velocidade, reflexos e precisão são essenciais para chegares ao verdadeiro paraíso da estrada</p>
+                        <div class="game-versions">
+                            <span class="version-tag">v1.0</span>
+                        </div>
+                        <button class="btn-play" onclick="downloadGame('racing')">
+                            <span>⬇️</span> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game 3: Adventure (Not Playable) -->
+                <div class="game-card" data-game="adventure">
+                    <div class="game-badge coming-soon">Em Breve</div>
+                    <div class="game-image" style="background-image: url('assets/Captura\ de\ ecrã\ 2025-12-02\ 085700.png');">
+                        <div class="game-logo-overlay">
+                            <img src="assets/Design sem nome.png" alt="Space Shooter Logo" class="card-logo">
+                        </div>
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Fear behing the door</h3>
+                        <p class="game-description">Quando os espelhos quebram, Alice cai em uma dimensão distorcida onde nada é o que parece.
+Puzzles, personagens icônicos e decisões perigosas guiam sua jornada.
+O relógio do Coelho não para — e você também não pode.</p>
+                        <div class="game-versions">
+                            <span class="version-tag">v1.0</span>
+                        </div>
+                        <button class="btn-play" onclick="downloadGame('adventure')">
+                            <span>⬇️</span> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game 4: Puzzle (Not Playable) -->
+                <div class="game-card" data-game="puzzle">
+                    <div class="game-badge coming-soon">Em Breve</div>
+                    <div class="game-image">
+                        <img src="assets/Gemini_Generated_Image_1ixyss1ixyss1ixy.jpg" alt="Mind Bender" class="game-logo">
+                    </div>
+                    <div class="game-content">
+                        <h3 class="game-title">Space Run</h3>
+                        <p class="game-description">Space Run é um shooter espacial frenético de sobrevivência. Pilote uma nave contra ondas de inimigos, jogue em modos como 1v1 e Boss Run, e use moedas para melhorar sua nave (dano, vida, escudo). Ação rápida e estratégia de upgrades.</p>
+                        <div class="game-versions">
+                            <span class="version-tag active">v1.0</span>
+                            <span class="version-tag">v1.3</span>
+                        </div>
+                        <button class="btn-play" onclick="downloadGame('puzzle')">
+                            <span>⬇️</span> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Play Game Modal (iframe) -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Hard Jump - Jogar Online</h2>
+                <button class="close-btn" onclick="closeGame()">&times;</button>
+            </div>
+            <div class="game-container">
+                <div class="iframe-wrapper">
+                    <iframe id="gameFrame" 
+                            src="" 
+                            frameborder="0" 
+                            allowfullscreen
+                            allow="autoplay; fullscreen; gamepad">
+                    </iframe>
+                </div>
+                <div class="game-controls">
+                    <p>🎮 Utilize os controlos do jogo no site externo | ESC: Sair</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="game-details.js"></script>
+</body>
+</html>
